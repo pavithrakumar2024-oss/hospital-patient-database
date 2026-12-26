@@ -1,0 +1,232 @@
+
+{% extends "base.html" %}
+
+{% block title %}Patient Medical Record{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Patient Medical Record</h2>
+
+    <div class="card">
+        <h3>Patient Details</h3>
+        <p><b>Patient ID:</b> {{ patient.id }}</p>
+        <p><b>Name:</b> {{ patient.name }}</p>
+        <p><b>Date of Birth:</b> {{ patient.dob }}</p>
+        <p><b>Gender:</b> {{ patient.gender }}</p>
+        <p><b>Phone:</b> {{ patient.phone }}</p>
+        <p><b>Blood Group:</b> {{ patient.blood_group }}</p>
+        <p><b>Existing Disease:</b> {{ patient.disease }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Add New Visit</h3>
+
+        <form method="POST" action="{{ url_for('history') }}">
+
+            <input type="hidden" name="patient_id"
+                   value="{{ patient.id }}">
+
+            <label>Visit Date</label>
+            <input type="date" name="visit_date" required>
+
+            <label>Doctor Name</label>
+            <input type="text" name="doctor">
+
+            <label>Symptoms</label>
+            <textarea name="symptoms"></textarea>
+
+            <label>Diagnosis</label>
+            <textarea name="diagnosis" required></textarea>
+
+            <h4>Patient Vitals</h4>
+
+            <label>Blood Pressure</label>
+            <input type="text" name="blood_pressure"
+                   placeholder="Example: 120/80">
+
+            <label>Heart Rate (bpm)</label>
+            <input type="text" name="heart_rate">
+
+            <label>Temperature</label>
+            <input type="text" name="temperature">
+
+            <label>SpO2 (%)</label>
+            <input type="text" name="spo2">
+
+            <label>Weight (kg)</label>
+            <input type="text" name="weight">
+
+            <label>Height (cm)</label>
+            <input type="text" name="height">
+
+            <label>Blood Sugar</label>
+            <input type="text" name="blood_sugar">
+
+            <h4>Treatment Details</h4>
+
+            <textarea name="treatment"
+                      placeholder="Enter treatment given"></textarea>
+
+            <h4>Prescriptions</h4>
+
+            <div id="medicine-container">
+
+                <div class="medicine-entry">
+                    <label>Medicine Name</label>
+                    <input type="text" name="medicine_name[]">
+
+                    <label>Dosage</label>
+                    <input type="text" name="dosage[]"
+                           placeholder="Example: 500 mg">
+
+                    <label>Frequency</label>
+                    <input type="text" name="frequency[]"
+                           placeholder="Example: Twice daily">
+
+                    <label>Duration</label>
+                    <input type="text" name="duration[]"
+                           placeholder="Example: 5 days">
+
+                    <label>Instructions</label>
+                    <input type="text" name="instructions[]"
+                           placeholder="Example: After food">
+                </div>
+
+            </div>
+
+            <button type="button" onclick="addMedicine()">
+                + Add Another Medicine
+            </button>
+
+            <h4>Additional Notes</h4>
+
+            <textarea name="notes"></textarea>
+
+            <button type="submit">Save Visit Record</button>
+
+        </form>
+    </div>
+
+    <h2>Previous Visit History</h2>
+
+    {% if visits %}
+
+        {% for visit in visits %}
+
+        <div class="visit-card">
+
+            <h3>Visit Date: {{ visit.visit_date }}</h3>
+
+            <p><b>Doctor:</b> {{ visit.doctor or 'Not entered' }}</p>
+            <p><b>Symptoms:</b> {{ visit.symptoms or 'Not entered' }}</p>
+            <p><b>Diagnosis:</b> {{ visit.diagnosis }}</p>
+
+            <h4>Vitals</h4>
+
+            <p><b>Blood Pressure:</b>
+                {{ visit.blood_pressure or 'Not entered' }}</p>
+
+            <p><b>Heart Rate:</b>
+                {{ visit.heart_rate or 'Not entered' }}</p>
+
+            <p><b>Temperature:</b>
+                {{ visit.temperature or 'Not entered' }}</p>
+
+            <p><b>SpO2:</b>
+                {{ visit.spo2 or 'Not entered' }}</p>
+
+            <p><b>Weight:</b>
+                {{ visit.weight or 'Not entered' }}</p>
+
+            <p><b>Height:</b>
+                {{ visit.height or 'Not entered' }}</p>
+
+            <p><b>Blood Sugar:</b>
+                {{ visit.blood_sugar or 'Not entered' }}</p>
+
+            <h4>Treatment</h4>
+            <p>{{ visit.treatment or 'Not entered' }}</p>
+
+            <h4>Prescriptions</h4>
+
+            {% if prescriptions[visit.id] %}
+
+                {% for medicine in prescriptions[visit.id] %}
+
+                    <div class="medicine-entry">
+                        <p><b>Medicine:</b>
+                            {{ medicine.medicine_name }}</p>
+
+                        <p><b>Dosage:</b>
+                            {{ medicine.dosage }}</p>
+
+                        <p><b>Frequency:</b>
+                            {{ medicine.frequency }}</p>
+
+                        <p><b>Duration:</b>
+                            {{ medicine.duration }}</p>
+
+                        <p><b>Instructions:</b>
+                            {{ medicine.instructions }}</p>
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+                <p>No prescriptions recorded.</p>
+            {% endif %}
+
+            <h4>Additional Notes</h4>
+            <p>{{ visit.notes or 'No additional notes' }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No previous visit records available.</p>
+
+    {% endif %}
+
+</div>
+
+<script>
+function addMedicine() {
+
+    const container = document.getElementById("medicine-container");
+
+    const medicine = document.createElement("div");
+
+    medicine.className = "medicine-entry";
+
+    medicine.innerHTML = `
+        <hr>
+        <label>Medicine Name</label>
+        <input type="text" name="medicine_name[]">
+
+        <label>Dosage</label>
+        <input type="text" name="dosage[]">
+
+        <label>Frequency</label>
+        <input type="text" name="frequency[]">
+
+        <label>Duration</label>
+        <input type="text" name="duration[]">
+
+        <label>Instructions</label>
+        <input type="text" name="instructions[]">
+
+        <button type="button"
+                onclick="this.parentElement.remove()">
+            Remove Medicine
+        </button>
+    `;
+
+    container.appendChild(medicine);
+}
+</script>
+
+{% endblock %}

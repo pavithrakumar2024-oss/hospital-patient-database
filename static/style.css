@@ -1,0 +1,471 @@
+
+/* ==========================================
+   HOSPITAL PATIENT DATABASE MANAGEMENT
+   PREMIUM PURPLE AND LAVENDER THEME
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f5ff;
+    color: #30234a;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.topbar {
+    background: linear-gradient(120deg, #35106e, #6025ad, #8246d5);
+    color: white;
+    padding: 24px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 20px rgba(75, 30, 130, 0.2);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.18);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+}
+
+.topbar h1 {
+    color: white;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.topbar p {
+    color: #e9d5ff;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.header-label {
+    background: rgba(255,255,255,0.15);
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+/* NAVIGATION */
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 14px 5%;
+    box-shadow: 0 4px 15px rgba(70, 40, 110, 0.06);
+}
+
+.nav a {
+    text-decoration: none;
+    color: #5b4280;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    background: #eee5ff;
+    color: #6d28d9;
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+
+.container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 35px auto;
+    min-height: 55vh;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.welcome-section h2 {
+    color: #442078;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.welcome-section p {
+    color: #8a7c9f;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+/* BUTTONS */
+
+.button,
+button {
+    display: inline-block;
+    background: linear-gradient(120deg, #6929c4, #9660e8);
+    color: white !important;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button:hover,
+button:hover {
+    background: linear-gradient(120deg, #4c168e, #783ac8);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(109, 40, 217, 0.2);
+}
+
+/* DASHBOARD STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 32px;
+}
+
+.stat {
+    padding: 25px;
+    border-radius: 18px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(75, 30, 130, 0.12);
+    transition: 0.3s;
+}
+
+.stat:hover {
+    transform: translateY(-6px);
+}
+
+.stat-purple {
+    background: linear-gradient(135deg, #58209c, #9657e8);
+}
+
+.stat-blue {
+    background: linear-gradient(135deg, #5145cd, #8c82ed);
+}
+
+.stat-pink {
+    background: linear-gradient(135deg, #a13bc0, #d47adf);
+}
+
+.stat-icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.stat span {
+    display: block;
+    font-size: 14px;
+    color: #f1eaff;
+}
+
+.stat strong {
+    display: block;
+    font-size: 36px;
+    margin: 8px 0;
+    font-weight: 700;
+}
+
+.stat small {
+    font-size: 12px;
+    color: #f0e5ff;
+}
+
+/* PATIENT PANEL */
+
+.panel {
+    background: white;
+    padding: 27px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(75, 30, 130, 0.07);
+    margin-bottom: 30px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-head h3 {
+    color: #54228c;
+    font-size: 19px;
+}
+
+.panel-head p {
+    color: #988ba9;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* TABLE */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 650px;
+}
+
+thead {
+    background: #eee5ff;
+}
+
+th {
+    color: #59258f;
+    text-align: left;
+    padding: 16px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid #f0eafa;
+    color: #625775;
+    font-size: 13px;
+}
+
+tbody tr {
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background: #faf7ff;
+}
+
+.patient-id {
+    background: #eee5ff;
+    color: #6429aa;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.empty-state div {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    color: #54228c;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: #9589a6;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+/* FORMS */
+
+form {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(75, 30, 130, 0.07);
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    color: #54228c;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e4d9f5;
+    border-radius: 9px;
+    background: #fcfaff;
+    font-family: inherit;
+    font-size: 13px;
+    margin-bottom: 18px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #8246d5;
+    box-shadow: 0 0 0 3px rgba(130, 70, 213, 0.12);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* HEADINGS */
+
+h2, h3 {
+    color: #54228c;
+}
+
+/* ALERT MESSAGES */
+
+.alert {
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background: #eee5ff;
+    color: #54228c;
+    border-left: 4px solid #8246d5;
+}
+
+/* FOOTER */
+
+footer {
+    background: #35106e;
+    color: #e9d5ff;
+    text-align: center;
+    padding: 22px 15px;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 50px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-label {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 18px;
+    }
+
+    .topbar h1 {
+        font-size: 18px;
+    }
+
+    .nav {
+        padding: 12px;
+    }
+
+    .nav a {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h2 {
+        font-size: 21px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .panel-head {
+        align-items: flex-start;
+    }
+}
+
+
+.visit-card {
+    background: #faf7ff;
+    border: 1px solid #e5d9fa;
+    border-left: 5px solid #7c3aed;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.visit-card h3 {
+    color: #54228c;
+    margin-bottom: 15px;
+}
+
+.visit-card h4 {
+    color: #6d28d9;
+    margin: 20px 0 12px;
+}
+
+.visit-card p {
+    margin: 9px 0;
+    font-size: 14px;
+}
+
+.medicine-entry {
+    background: #faf7ff;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #e5d9fa;
+    margin-bottom: 15px;
+}

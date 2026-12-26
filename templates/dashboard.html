@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Hospital Management{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h2>Welcome to Dashboard 👋</h2>
+        <p>Manage your hospital activities and patient information.</p>
+    </div>
+    <a class="button" href="{{ url_for('add_patient') }}">
+        + Register New Patient
+    </a>
+</div>
+
+<div class="stats">
+
+    <div class="stat stat-purple">
+        <div class="stat-icon">👥</div>
+        <span>Total Patients</span>
+        <strong>{{ total }}</strong>
+        <small>Registered patients</small>
+    </div>
+
+    <div class="stat stat-blue">
+        <div class="stat-icon">🏥</div>
+        <span>Currently Admitted</span>
+        <strong>{{ admitted }}</strong>
+        <small>Patients under treatment</small>
+    </div>
+
+    <div class="stat stat-pink">
+        <div class="stat-icon">💜</div>
+        <span>Discharged Patients</span>
+        <strong>{{ discharged }}</strong>
+        <small>Successfully discharged</small>
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <div class="panel-head">
+        <div>
+            <h3>Recently Registered Patients</h3>
+            <p>Latest patient registration details</p>
+        </div>
+
+        <a class="button" href="{{ url_for('patients') }}">
+            View All Patients →
+        </a>
+    </div>
+
+    {% if recent %}
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Patient Name</th>
+                    <th>Phone Number</th>
+                    <th>Doctor</th>
+                    <th>Room Number</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in recent %}
+                <tr>
+                    <td><span class="patient-id">#{{ p.id }}</span></td>
+                    <td><strong>{{ p.name }}</strong></td>
+                    <td>{{ p.phone }}</td>
+                    <td>{{ p.doctor or '-' }}</td>
+                    <td>{{ p.room_number or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <div>👥</div>
+        <h3>No Patients Found</h3>
+        <p>Register your first patient to see the details here.</p>
+        <a class="button" href="{{ url_for('add_patient') }}">Register Patient</a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

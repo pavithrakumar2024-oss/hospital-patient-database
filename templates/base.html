@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Hospital Patient Database{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">✚</div>
+        <div>
+            <h1>Hospital Patient Database</h1>
+            <p>Patient Management System</p>
+        </div>
+    </div>
+    <div class="header-label">Hospital Administration</div>
+</header>
+
+<nav class="nav">
+    <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('patients') }}">👥 Patient Records</a>
+    <a href="{{ url_for('add_patient') }}">➕ Register Patient</a>
+    <a href="{{ url_for('appointments') }}">📅 Appointments</a>
+    <a href="{{ url_for('history') }}">📋 Medical History</a>
+    <a href="{{ url_for('billing') }}">💳 Billing</a>
+</nav>
+
+<main class="container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer>
+    <p>© 2026 Hospital Patient Database Management System</p>
+    <p>Designed for better patient care 💜</p>
+</footer>
+
+</body>
+</html>

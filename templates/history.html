@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Medical History{% endblock %}
+{% block content %}
+<h2>Medical History</h2>
+<div class="form-card"><h3>Add Diagnosis and Treatment</h3>
+{% if patients %}
+<form method="post" class="form-grid">
+<label>Patient *<select name="patient_id" required>{% for p in patients %}<option value="{{ p.id }}">#{{ p.id }} - {{ p.name }}</option>{% endfor %}</select></label>
+<label>Visit Date *<input type="date" name="visit_date" required></label>
+<label>Diagnosis *<input name="diagnosis" required></label>
+<label>Treatment<input name="treatment"></label>
+<label class="full">Notes<textarea name="notes" rows="2"></textarea></label>
+<div class="full"><button>Save Medical History</button></div>
+</form>
+{% else %}<p>Please register a patient first.</p>{% endif %}
+</div>
+<div class="panel"><h3>Patient Medical Records</h3><div class="table-wrap"><table>
+<tr><th>Record ID</th><th>Patient</th><th>Visit Date</th><th>Diagnosis</th><th>Treatment</th><th>Notes</th></tr>
+{% for h in histories %}<tr><td>{{ h.id }}</td><td>{{ h.patient_name }} (#{{ h.patient_id }})</td><td>{{ h.visit_date }}</td><td>{{ h.diagnosis }}</td><td>{{ h.treatment or '-' }}</td><td>{{ h.notes or '-' }}</td></tr>
+{% else %}<tr><td colspan="6">No medical history available.</td></tr>{% endfor %}
+</table></div></div>
+{% endblock %}

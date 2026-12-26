@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<h2>Appointment Management</h2>
+<div class="form-card">
+<h3>Book Appointment</h3>
+{% if patients %}
+<form method="post" class="form-grid">
+  <label>Patient *<select name="patient_id" required>{% for p in patients %}<option value="{{ p.id }}">#{{ p.id }} - {{ p.name }}</option>{% endfor %}</select></label>
+  <label>Date *<input type="date" name="appointment_date" required></label>
+  <label>Time<input type="time" name="appointment_time"></label>
+  <label>Doctor *<input name="doctor" required></label>
+  <label>Reason<input name="reason"></label>
+  <label>Status<select name="status"><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select></label>
+  <div class="full"><button>Save Appointment</button></div>
+</form>
+{% else %}<p>Please register a patient before booking an appointment.</p>{% endif %}
+</div>
+<div class="panel"><h3>Appointments</h3><div class="table-wrap"><table>
+<tr><th>ID</th><th>Patient</th><th>Date</th><th>Time</th><th>Doctor</th><th>Reason</th><th>Status</th><th>Update Status</th></tr>
+{% for a in appointments %}<tr>
+<td>{{ a.id }}</td><td>{{ a.patient_name }} (#{{ a.patient_id }})</td><td>{{ a.appointment_date }}</td><td>{{ a.appointment_time or '-' }}</td><td>{{ a.doctor }}</td><td>{{ a.reason or '-' }}</td><td>{{ a.status }}</td>
+<td><form method="post" action="{{ url_for('appointment_status', item_id=a.id) }}" class="inline-form"><select name="status"><option {% if a.status=='Scheduled' %}selected{% endif %}>Scheduled</option><option {% if a.status=='Completed' %}selected{% endif %}>Completed</option><option {% if a.status=='Cancelled' %}selected{% endif %}>Cancelled</option></select><button class="small">Update</button></form></td>
+</tr>{% else %}<tr><td colspan="8">No appointments available.</td></tr>{% endfor %}
+</table></div></div>
+{% endblock %}
